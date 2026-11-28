@@ -57,6 +57,12 @@ button.go:disabled{opacity:.6}
 .pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .pills span{background:var(--soft);color:var(--plum);border-radius:999px;padding:3px 14px;font-weight:700;font-size:14px}
 .coach p{max-width:60ch}
+td textarea{min-height:96px;font-size:15px}
+.rate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.rate .q{margin:0}
+select{width:100%;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.note{color:var(--muted);font-size:14px}
+@media(max-width:700px){.steps-t thead{display:none}.steps-t table{min-width:0}.steps-t tr{display:block;border:1px solid var(--line);border-radius:12px;margin:10px;overflow:hidden}.steps-t td{display:block;border:0;border-bottom:1px solid var(--line)}.steps-t td:before{content:attr(data-h);display:block;font-size:12px;color:var(--rose);font-weight:700}}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 </style>
 </head>
@@ -81,14 +87,19 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 </section>
 
 <section id="l1">
-  <span class="tag">المحاضرة 1 · الخميس 26 نوفمبر</span>
-  <h2 style="margin-top:10px">علاش أنا من باقة التجلي؟</h2>
+  <span class="tag">المحاضرة 1 · الخميس 26 نوفمبر 2026</span>
+  <h2 style="margin-top:10px">فهم التحديات: لماذا أنا هنا؟</h2>
 
+  <h2 style="margin-top:20px">مقدمة</h2>
   <div class="quote">
-    <b>سؤال للحاضرات</b>
-    <p>شكون فيكم قريت وسمعت برشا معلومات وما تبدلت حياتها؟</p>
+    <b>شكون فيكم قريت وسمعت برشا معلومات وما تبدلت حياتها؟</b>
     <p>الفكرة المحورية: المعلومة بلا تطبيق تبقى معلومة وبس.</p>
     <p><b style="font-size:16px">وعد صادق:</b> ما نعدوكش بنتيجة مضمونة. النتيجة تتبع تطبيقك.</p>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="q"><label>جاوبي هنا</label>
+      <textarea class="ans" data-q="مقدمة — شكون قريت وسمعت برشا معلومات وما تبدلت حياتها؟" placeholder="وش اللي قريتيه وسمعتيه برشا ومازال ما طبقتيهش؟ وعلاش في رأيك ما بدلت حياتك؟" required></textarea>
+    </div>
   </div>
 
   <h2 style="margin-top:28px">علاش راكي هنا؟</h2>
@@ -98,19 +109,21 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
       <li><b>باش يكون عندك موعد ثابت:</b> الحماس وحده ما يكفيش، الالتزام يجي من الروتين الأسبوعي.</li>
       <li><b>باش تخدمي 3 محاور مترابطة:</b> التفكير، السلوك، والعلاقة بالمال.</li>
     </ul>
-    <p class="rule">سؤال تأمل: وش الحاجة اللي تعبتك هذا العام؟</p>
+    <div class="q" style="margin-top:14px"><label>وش الحاجة اللي تعبتك هذا العام؟</label><textarea class="ans" data-q="وش الحاجة اللي تعبتك هذا العام؟" placeholder="" required></textarea></div>
+    <div class="q"><label>علاش قررتي تنضمي للباقة؟ وش تستناي منها بواقعية؟</label><textarea class="ans" data-q="علاش قررتي تنضمي للباقة؟ وش تستناي منها؟" placeholder="" required></textarea></div>
   </div>
 
   <h2 style="margin-top:28px">المنهجية: 6 خطوات</h2>
-  <div class="scroll"><table>
-    <thead><tr><th>الخطوة</th><th>وش تدير</th><th>تمرين</th></tr></thead>
+  <p class="note" style="margin-bottom:8px">كل خطوة وتمرينها وإجابتك في نفس السطر.</p>
+  <div class="scroll steps-t"><table>
+    <thead><tr><th>الخطوة</th><th>وش تدير</th><th>تمرين</th><th>إجابتك</th></tr></thead>
     <tbody>
-      <tr><td>1. شوفي وين راكي</td><td>تشخيص صادق: وضعك في التفكير والسلوك والمال</td><td>اكتبي 3 حوايج تعبوك</td></tr>
-      <tr><td>2. افهمي تفكيرك</td><td>الفكرة ← الشعور ← التصرف ← النتيجة</td><td>اختاري موقف تكرر وفككيه بهالسلسلة</td></tr>
-      <tr><td>3. حددي هدف يتوافق مع قيمك</td><td>الهدف المتعارض مع القيم يتعطل</td><td>اكتبي 3 قيم وهدف واحد يخدمها</td></tr>
-      <tr><td>4. حوّلي الوعي لخطوة صغيرة</td><td>سلوك واحد صغير في اليوم</td><td>خطوة تقدري تديريها في 10 دقائق</td></tr>
-      <tr><td>5. رتبي علاقتك بالمال</td><td>كيفاش تسيّري وكيفاش تتعاملي معاه</td><td>سجلي مصروف أسبوع كامل</td></tr>
-      <tr><td>6. طبقي وراجعي كل خميس</td><td>قيسي: وش درتي؟ وش عطلك؟ وش نكملو؟</td><td>جدول مراجعة من 3 أسئلة</td></tr>
+<tr><td data-h="الخطوة">1. شوفي وين راكي</td><td data-h="وش تدير">تشخيص صادق: وضعك في التفكير والسلوك والمال</td><td data-h="تمرين">اكتبي 3 حوايج تعبوك</td><td data-h="إجابتك"><textarea class="ans" data-q="الخطوة 1. شوفي وين راكي — اكتبي 3 حوايج تعبوك" placeholder="اكتبي 3 حوايج تعبوك: 1، 2، 3" required></textarea></td></tr>
+<tr><td data-h="الخطوة">2. افهمي تفكيرك</td><td data-h="وش تدير">الفكرة ← الشعور ← التصرف ← النتيجة</td><td data-h="تمرين">اختاري موقف تكرر وفككيه بهالسلسلة</td><td data-h="إجابتك"><textarea class="ans" data-q="الخطوة 2. افهمي تفكيرك — اختاري موقف تكرر وفككيه بهالسلسلة" placeholder="الموقف: ... | الفكرة: ... | الشعور: ... | التصرف: ... | النتيجة: ..." required></textarea></td></tr>
+<tr><td data-h="الخطوة">3. حددي هدف يتوافق مع قيمك</td><td data-h="وش تدير">الهدف المتعارض مع القيم يتعطل</td><td data-h="تمرين">اكتبي 3 قيم وهدف واحد يخدمها</td><td data-h="إجابتك"><textarea class="ans" data-q="الخطوة 3. حددي هدف يتوافق مع قيمك — اكتبي 3 قيم وهدف واحد يخدمها" placeholder="القيم: 1، 2، 3 | الهدف: ..." required></textarea></td></tr>
+<tr><td data-h="الخطوة">4. حوّلي الوعي لخطوة صغيرة</td><td data-h="وش تدير">سلوك واحد صغير في اليوم</td><td data-h="تمرين">خطوة تقدري تديريها في 10 دقائق</td><td data-h="إجابتك"><textarea class="ans" data-q="الخطوة 4. حوّلي الوعي لخطوة صغيرة — خطوة تقدري تديريها في 10 دقائق" placeholder="الخطوة اللي نقدر ندير في 10 دقائق: ..." required></textarea></td></tr>
+<tr><td data-h="الخطوة">5. رتبي علاقتك بالمال</td><td data-h="وش تدير">كيفاش تسيّري وكيفاش تتعاملي معاه</td><td data-h="تمرين">سجلي مصروف أسبوع كامل</td><td data-h="إجابتك"><textarea class="ans" data-q="الخطوة 5. رتبي علاقتك بالمال — سجلي مصروف أسبوع كامل" placeholder="وش تلاحظي في علاقتك بالمال؟ وكيفاش تبدأي تسجلي مصروفك؟" required></textarea></td></tr>
+<tr><td data-h="الخطوة">6. طبقي وراجعي كل خميس</td><td data-h="وش تدير">قيسي: وش درتي؟ وش عطلك؟ وش نكملو؟</td><td data-h="تمرين">جدول مراجعة من 3 أسئلة</td><td data-h="إجابتك"><textarea class="ans" data-q="الخطوة 6. طبقي وراجعي كل خميس — جدول مراجعة من 3 أسئلة" placeholder="كيفاش راح تراجعي كل خميس؟ (وش درتي؟ وش عطلك؟ وش نكملو؟)" required></textarea></td></tr>
     </tbody>
   </table></div>
   <p class="rule">قاعدة العمل: هدف واحد، عادة صغيرة واحدة، مراجعة أسبوعية، وتعدلي حسب نتيجتك الحقيقية.</p>
@@ -122,26 +135,39 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
       <li><b>طول الأسبوع:</b> تطبقي الخطوة الصغيرة.</li>
       <li><b>الخميس الجاي:</b> تراجعي وتبدأي دورة جديدة.</li>
     </ul>
-    <p style="margin-top:10px">الباقة تشمل ورشة خاصة يوم <b>10 ديسمبر</b>: ورشة سحر التجلي.</p>
+    <p style="margin-top:10px">الباقة تشمل ورشة خاصة يوم <b>10 ديسمبر</b>.</p>
   </div>
 
-  <h2 style="margin-top:28px">ردودك للمحاضرة 1</h2>
+  <h2 style="margin-top:28px">واجب الأسبوع وأسئلة المتابعة</h2>
   <form id="form" class="card" novalidate>
-    <div class="two">
-      <div class="q"><label for="name">الاسم الكامل</label><input id="name" name="name" autocomplete="name" required></div>
-      <div class="q"><label for="phone">رقم الواتساب</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></div>
-    </div>
-    <div class="q"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" autocomplete="email" dir="ltr" required></div>
+    <div class="q"><label>واجب الأسبوع: اكتبي هدف واحد وخطوة صغيرة تبدئي بيها غدوة</label><textarea class="ans" data-q="واجب الأسبوع: هدف واحد وخطوة صغيرة" placeholder="" required></textarea></div>
 
-    <div class="q"><label for="a1">1. اكتبي 3 حوايج تعبوك <small>(الخطوة 1)</small></label><textarea id="a1" required></textarea></div>
-    <div class="q"><label for="a2">2. موقف تكرر معاكي <small>(الخطوة 2: الفكرة ← الشعور ← التصرف ← النتيجة)</small></label><textarea id="a2" required></textarea></div>
-    <div class="q"><label for="a3">3. 3 قيم وهدف واحد يخدمها <small>(الخطوة 3)</small></label><textarea id="a3" required></textarea></div>
-    <div class="q"><label for="a4">4. خطوة تقدري تديريها في 10 دقائق <small>(الخطوة 4)</small></label><textarea id="a4" required></textarea></div>
-    <div class="q"><label for="a5">5. واجب الأسبوع: هدف واحد وخطوة صغيرة تبدئي بيها غدوة</label><textarea id="a5" required></textarea></div>
+    <label style="font-weight:700;color:var(--plum)">قيّمي وضعك الآن من 1 إلى 10</label>
+    <div class="rate" style="margin:6px 0 16px">
+      <div class="q"><label>التفكير</label><input class="ans" data-q="تقييم التفكير (1-10)" type="number" min="1" max="10" inputmode="numeric" required></div>
+      <div class="q"><label>السلوك</label><input class="ans" data-q="تقييم السلوك (1-10)" type="number" min="1" max="10" inputmode="numeric" required></div>
+      <div class="q"><label>العلاقة بالمال</label><input class="ans" data-q="تقييم العلاقة بالمال (1-10)" type="number" min="1" max="10" inputmode="numeric" required></div>
+    </div>
+
+    <div class="q"><label>وش أكبر حاجة تمنعك تطبقي اللي تتعلميه؟</label><textarea class="ans" data-q="أكبر ما يمنعك من التطبيق" placeholder="" required></textarea></div>
+    <div class="q"><label>وش الحاجة اللي تحبي تتبدل فيك بعد الباقة؟ (بواقعية، بلا مبالغة)</label><textarea class="ans" data-q="وش تحبي تتبدل فيك" placeholder="" required></textarea></div>
+    <div class="q"><label>وش تحتاجي منا باش نتابعو معاكي بشكل أحسن؟</label><textarea class="ans" data-q="وش تحتاجي منا للمتابعة" placeholder="" required></textarea></div>
+    <div class="q"><label>أحسن وقت نتواصلو فيه معاكي للمتابعة</label>
+      <select class="ans" data-q="أحسن وقت للتواصل" required>
+        <option value="">اختاري</option><option>صباحا</option><option>ظهرا</option><option>عشية</option><option>مساء</option><option>ليلا</option>
+      </select></div>
+    <div class="q"><label>سؤال أو ملاحظة تحبي تقوليها قبل المحاضرة الجاية</label><textarea class="ans" data-q="سؤال أو ملاحظة" placeholder="" required></textarea></div>
+
+    <h2 style="font-size:20px;margin:18px 0 10px">بياناتك</h2>
+    <div class="two">
+      <div class="q"><label for="name">الاسم الكامل</label><input id="name" autocomplete="name" required></div>
+      <div class="q"><label for="phone">رقم الواتساب</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></div>
+    </div>
+    <div class="q"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" dir="ltr" required></div>
 
     <button class="go" id="send" type="submit">ابعثي ردودي</button>
     <p id="msg" role="status"></p>
-    <p style="color:var(--muted);font-size:14px">ردودك تتحفظ على جهازك وانتي تكتبي، وما تضيعش لو سكرتي الصفحة.</p>
+    <p class="note">ردودك تتحفظ على جهازك وانتي تكتبي، وما تضيعش لو سكرتي الصفحة.</p>
   </form>
 </section>
 
@@ -156,9 +182,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 </div>
 
 <script>
-/* لفتح محاضرة: غيّري status إلى 'open' وأضيفي href و key وقسمها id=lN */
+/* لفتح محاضرة: status:'open' + href + key، وأضيفي قسمها id=lN */
 var LECTURES=[
- {n:1,date:'26 نوفمبر 2026',title:'علاش أنا من باقة التجلي؟',status:'open',href:'#l1',key:'l1'},
+ {n:1,date:'26 نوفمبر 2026',title:'فهم التحديات: لماذا أنا هنا؟',status:'open',href:'#l1',key:'l1'},
  {n:2,date:'10 ديسمبر 2026',title:'ورشة سحر التجلي',status:'lock'},
  {n:3,date:'07 جانفي 2027',title:'تقبّل الذات والتحرر من المقارنة',status:'lock'},
  {n:4,date:'21 جانفي 2027',title:'التحرر من المشاعر العالقة',status:'lock'},
@@ -173,13 +199,13 @@ var LECTURES=[
  {n:13,date:'03 جوان 2027',title:'خطة التجلي والاستمرارية',status:'lock'}
 ];
 var HOOK='https://script.google.com/macros/s/AKfycbxXfw_2mDB19nAMNbXVvrw0z3G-7UBQxxGKTk4HzvJGposvOnwTJtcgp53b3-VLDZmg/exec';
-var KEY='tajalli_pkg_v1';
+var KEY='tajalli_pkg_v2';
 var store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
 function $(id){return document.getElementById(id)}
 function render(){
   var done=LECTURES.filter(function(l){return l.key&&store['sent_'+l.key]}).length;
-  var total=13;
+  var total=LECTURES.length;
   var p=Math.round(done/total*100);
   $('pc').textContent=p;$('pb').style.width=p+'%';
   $('pt').textContent='أرسلتي ردود '+done+' من '+total+' محاضرة.';
@@ -190,20 +216,24 @@ function render(){
     return l.status==='lock'?'<div class="lec lock">'+inner+'</div>':'<a class="lec open" href="'+l.href+'"'+ext+'>'+inner+'</a>';
   }).join('');
 }
-var F=['name','phone','email','a1','a2','a3','a4','a5'];
-F.forEach(function(id){var e=$(id);if(store[id])e.value=store[id];e.addEventListener('input',function(){store[id]=e.value;save()})});
+var ANS=[].slice.call(document.querySelectorAll('.ans'));
+var ID=['name','phone','email'].map($);
+ANS.forEach(function(e,i){e.dataset.i=i;var k='a'+i;if(store[k])e.value=store[k];e.addEventListener('input',function(){store[k]=e.value;save()})});
+ID.forEach(function(e){var k='f_'+e.id;if(store[k])e.value=store[k];e.addEventListener('input',function(){store[k]=e.value;save()})});
 function say(t,c){var m=$('msg');m.textContent=t;m.className=c||''}
 var sending=false;
 $('form').addEventListener('submit',function(ev){
   ev.preventDefault();
-  var v={};F.forEach(function(id){v[id]=$(id).value.trim()});
-  if(v.name.length<2){say('اكتبي اسمك الكامل.','err');$('name').focus();return}
-  if(!/^[0-9+\s().-]{8,25}$/.test(v.phone)){say('اكتبي رقم واتساب صحيح.','err');$('phone').focus();return}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){say('اكتبي بريد إلكتروني صحيح.','err');$('email').focus();return}
-  for(var i=1;i<=5;i++){if(v['a'+i].length<3){say('جاوبي على السؤال '+i+' قبل الإرسال.','err');$('a'+i).focus();return}}
+  var name=$('name').value.trim(),phone=$('phone').value.trim(),email=$('email').value.trim();
+  for(var i=0;i<ANS.length;i++){var e=ANS[i],v=e.value.trim();
+    if(e.type==='number'){var n=+v;if(!(n>=1&&n<=10)){say('اكتبي رقم من 1 إلى 10.','err');e.focus();return}}
+    else if(v.length<2){say('جاوبي على كل الأسئلة قبل الإرسال.','err');e.focus();return}}
+  if(name.length<2){say('اكتبي اسمك الكامل.','err');$('name').focus();return}
+  if(!/^[0-9+\s().-]{8,25}$/.test(phone)){say('اكتبي رقم واتساب صحيح.','err');$('phone').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say('اكتبي بريد إلكتروني صحيح.','err');$('email').focus();return}
   if(sending)return;sending=true;$('send').disabled=true;say('جاري الإرسال...');
-  var payload={lecture:1,title:'علاش أنا من باقة التجلي؟',name:v.name,phone:v.phone,email:v.email,
-    q1:v.a1,q2:v.a2,q3:v.a3,q4:v.a4,q5:v.a5};
+  var payload={lecture:1,title:'فهم التحديات: لماذا أنا هنا؟',name:name,phone:phone,email:email,
+    answers:ANS.map(function(e){return {q:e.dataset.q,a:e.value.trim()}})};
   fetch(HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
    .then(function(){say('وصلتنا ردودك. بالتوفيق في خطوتك الصغيرة.','ok');store.sent_l1=1;save();render()})
    .catch(function(){say('ما قدرناش نرسلو. جرّبي بعد شوية، ردودك محفوظة على جهازك.','err');$('send').disabled=false})
