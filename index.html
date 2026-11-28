@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>متابعة باقة التجلي</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Reem+Kufi:wght@600;700&display=swap">
+<style>
+:root{--bg:#fdf6f6;--surface:#fff;--fg:#2d1236;--muted:#6f5a74;--plum:#7d2150;--deep:#2d1236;--rose:#d4568f;--gold:#c9a35a;--line:#ead9de;--soft:#f8e9ee;--ok:#2f7d55;--display:'Reem Kufi','Tajawal',sans-serif;--body:'Tajawal','Segoe UI',Tahoma,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.8;padding:0 16px 64px}
+.wrap{max-width:860px;margin-inline:auto}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.4;text-wrap:balance}
+p{margin:0}
+.hero{padding:44px 0 20px;display:grid;gap:12px}
+.tag{justify-self:start;background:var(--plum);color:#fff;border-radius:999px;padding:3px 16px;font-weight:700;font-size:14px}
+.hero h1{font-size:clamp(32px,7vw,52px);color:var(--plum)}
+.lead{color:var(--muted);font-size:18px}
+section{margin-block:36px}
+h2{font-size:clamp(22px,4.5vw,30px);color:var(--plum);margin-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.prog{display:grid;gap:8px;margin-bottom:6px}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .4s}
+.prog small{color:var(--muted)}
+.list{display:grid;gap:10px}
+.lec{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-decoration:none;color:inherit}
+.lec b{font-family:var(--display);color:var(--plum);font-size:18px;min-width:30px}
+.lec div{flex:1}
+.lec span{display:block;color:var(--muted);font-size:14px}
+.lec em{font-style:normal;font-size:13px;font-weight:700;border-radius:99px;padding:2px 12px;background:var(--soft);color:var(--plum);white-space:nowrap}
+.lec.open{border-color:var(--gold)}
+.lec.open em{background:var(--gold);color:var(--deep)}
+.lec.lock{opacity:.6}
+.quote{background:var(--deep);color:#f7ecf1;border-radius:18px;padding:22px 24px;display:grid;gap:8px}
+.quote b{color:var(--gold);font-family:var(--display);font-size:20px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{background:var(--deep);color:#fff;font-family:var(--display);font-weight:600}
+td:first-child{background:var(--soft);color:var(--plum);font-weight:700}
+.rule{background:var(--soft);border-radius:12px;padding:12px 16px;color:var(--plum);font-weight:700;margin-top:12px}
+ul.tight{margin:0;padding-inline-start:20px}
+.q{display:grid;gap:6px;margin-bottom:16px}
+.q label{font-weight:700;color:var(--plum)}
+.q small{color:var(--muted);font-weight:400}
+input,textarea{width:100%;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+button.go{width:100%;border:0;border-radius:12px;background:var(--plum);color:#fff;font:700 18px var(--body);padding:14px;cursor:pointer}
+button.go:disabled{opacity:.6}
+#msg{margin-top:10px;font-weight:700;min-height:1.6em}
+#msg.err{color:#b3261e}#msg.ok{color:var(--ok)}
+.coach{text-align:center;display:grid;gap:10px;justify-items:center}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pills span{background:var(--soft);color:var(--plum);border-radius:999px;padding:3px 14px;font-weight:700;font-size:14px}
+.coach p{max-width:60ch}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="tag">باقة التجلي</span>
+  <h1>متابعة باقة التجلي</h1>
+  <p class="lead">هنا تلقي محاضرات الباقة وأسئلتها وتمارينها، وتبعثي ردودك كل أسبوع. الحماس وحده ما يكفيش، الالتزام يجي من الروتين الأسبوعي.</p>
+</header>
+
+<section id="top">
+  <h2>محاضراتك</h2>
+  <div class="card prog">
+    <b>تقدمك: <span id="pc">0</span>%</b>
+    <div class="bar"><i id="pb"></i></div>
+    <small id="pt"></small>
+  </div>
+  <div class="list" id="lectures" style="margin-top:12px"></div>
+</section>
+
+<section id="l1">
+  <span class="tag">المحاضرة 1 · الخميس 26 نوفمبر</span>
+  <h2 style="margin-top:10px">علاش أنا من باقة التجلي؟</h2>
+
+  <div class="quote">
+    <b>سؤال للحاضرات</b>
+    <p>شكون فيكم قريت وسمعت برشا معلومات وما تبدلت حياتها؟</p>
+    <p>الفكرة المحورية: المعلومة بلا تطبيق تبقى معلومة وبس.</p>
+    <p><b style="font-size:16px">وعد صادق:</b> ما نعدوكش بنتيجة مضمونة. النتيجة تتبع تطبيقك.</p>
+  </div>
+
+  <h2 style="margin-top:28px">علاش راكي هنا؟</h2>
+  <div class="card">
+    <ul class="tight">
+      <li><b>باش تبدلي من الداخل قبل أي خطة:</b> التغيير الحقيقي يبدأ من طريقة تفكيرك.</li>
+      <li><b>باش يكون عندك موعد ثابت:</b> الحماس وحده ما يكفيش، الالتزام يجي من الروتين الأسبوعي.</li>
+      <li><b>باش تخدمي 3 محاور مترابطة:</b> التفكير، السلوك، والعلاقة بالمال.</li>
+    </ul>
+    <p class="rule">سؤال تأمل: وش الحاجة اللي تعبتك هذا العام؟</p>
+  </div>
+
+  <h2 style="margin-top:28px">المنهجية: 6 خطوات</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>الخطوة</th><th>وش تدير</th><th>تمرين</th></tr></thead>
+    <tbody>
+      <tr><td>1. شوفي وين راكي</td><td>تشخيص صادق: وضعك في التفكير والسلوك والمال</td><td>اكتبي 3 حوايج تعبوك</td></tr>
+      <tr><td>2. افهمي تفكيرك</td><td>الفكرة ← الشعور ← التصرف ← النتيجة</td><td>اختاري موقف تكرر وفككيه بهالسلسلة</td></tr>
+      <tr><td>3. حددي هدف يتوافق مع قيمك</td><td>الهدف المتعارض مع القيم يتعطل</td><td>اكتبي 3 قيم وهدف واحد يخدمها</td></tr>
+      <tr><td>4. حوّلي الوعي لخطوة صغيرة</td><td>سلوك واحد صغير في اليوم</td><td>خطوة تقدري تديريها في 10 دقائق</td></tr>
+      <tr><td>5. رتبي علاقتك بالمال</td><td>كيفاش تسيّري وكيفاش تتعاملي معاه</td><td>سجلي مصروف أسبوع كامل</td></tr>
+      <tr><td>6. طبقي وراجعي كل خميس</td><td>قيسي: وش درتي؟ وش عطلك؟ وش نكملو؟</td><td>جدول مراجعة من 3 أسئلة</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rule">قاعدة العمل: هدف واحد، عادة صغيرة واحدة، مراجعة أسبوعية، وتعدلي حسب نتيجتك الحقيقية.</p>
+
+  <h2 style="margin-top:28px">دورة الأسبوع</h2>
+  <div class="card">
+    <ul class="tight">
+      <li><b>الخميس 10:00 صباحا (أونلاين):</b> محاضرة تطبيقية ← تمرين.</li>
+      <li><b>طول الأسبوع:</b> تطبقي الخطوة الصغيرة.</li>
+      <li><b>الخميس الجاي:</b> تراجعي وتبدأي دورة جديدة.</li>
+    </ul>
+    <p style="margin-top:10px">الباقة تشمل ورشة خاصة يوم <b>10 ديسمبر</b>: ورشة سحر التجلي.</p>
+  </div>
+
+  <h2 style="margin-top:28px">ردودك للمحاضرة 1</h2>
+  <form id="form" class="card" novalidate>
+    <div class="two">
+      <div class="q"><label for="name">الاسم الكامل</label><input id="name" name="name" autocomplete="name" required></div>
+      <div class="q"><label for="phone">رقم الواتساب</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></div>
+    </div>
+    <div class="q"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" autocomplete="email" dir="ltr" required></div>
+
+    <div class="q"><label for="a1">1. اكتبي 3 حوايج تعبوك <small>(الخطوة 1)</small></label><textarea id="a1" required></textarea></div>
+    <div class="q"><label for="a2">2. موقف تكرر معاكي <small>(الخطوة 2: الفكرة ← الشعور ← التصرف ← النتيجة)</small></label><textarea id="a2" required></textarea></div>
+    <div class="q"><label for="a3">3. 3 قيم وهدف واحد يخدمها <small>(الخطوة 3)</small></label><textarea id="a3" required></textarea></div>
+    <div class="q"><label for="a4">4. خطوة تقدري تديريها في 10 دقائق <small>(الخطوة 4)</small></label><textarea id="a4" required></textarea></div>
+    <div class="q"><label for="a5">5. واجب الأسبوع: هدف واحد وخطوة صغيرة تبدئي بيها غدوة</label><textarea id="a5" required></textarea></div>
+
+    <button class="go" id="send" type="submit">ابعثي ردودي</button>
+    <p id="msg" role="status"></p>
+    <p style="color:var(--muted);font-size:14px">ردودك تتحفظ على جهازك وانتي تكتبي، وما تضيعش لو سكرتي الصفحة.</p>
+  </form>
+</section>
+
+<section class="card coach">
+  <h2 style="margin:0">الكوتش دنيا</h2>
+  <div class="pills"><span>لايف كوتش</span><span>الوعي وإدارة الأعمال</span><span>أول أكاديمية للنساء فقط في الجزائر</span></div>
+  <p>أرافقكِ في رحلتك نحو الوعي الذاتي والتشافي والتحرر الداخلي، لتستعيدي توازنك وتفهمي ذاتك وتبني حياة منسجمة وواضحة، فالوعي هو البوصلة الحقيقية لحياة ومشاريع ناجحة ومستقرة.</p>
+  <p>على مدار سنوات من العمل طوّرتُ منهجاً يجمع بين العلم والخبرة والتجربة، ويصل المعرفة بالتطبيق العملي عبر تفاعل عميق وممارسة واعية، في مساحة آمنة تحتضن المرأة في نموّها الشخصي والمهني.</p>
+</section>
+
+<footer>أكاديمية دنيا للتدريب</footer>
+</div>
+
+<script>
+/* قائمة المحاضرات: لإضافة محاضرة جديدة غيّري status إلى "open" وأضيفي قسمها id="lN" */
+var LECTURES=[
+ {n:1,date:'الخميس 26 نوفمبر',title:'علاش أنا من باقة التجلي؟',status:'open',href:'#l1',key:'l1'},
+ {n:2,date:'الخميس 10 ديسمبر',title:'ورشة سحر التجلي',status:'open',href:'https://manifestation.dounia1acdemy.com/',ext:true},
+ {n:3,date:'يُعلن عن موعدها',title:'تفتح قريبا',status:'lock'}
+];
+var HOOK='https://script.google.com/macros/s/AKfycbxXfw_2mDB19nAMNbXVvrw0z3G-7UBQxxGKTk4HzvJGposvOnwTJtcgp53b3-VLDZmg/exec';
+var KEY='tajalli_pkg_v1';
+var store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function render(){
+  var done=LECTURES.filter(function(l){return l.key&&store['sent_'+l.key]}).length;
+  var total=13;
+  var p=Math.round(done/total*100);
+  $('pc').textContent=p;$('pb').style.width=p+'%';
+  $('pt').textContent='أرسلتي ردود '+done+' من '+total+' محاضرة.';
+  $('lectures').innerHTML=LECTURES.map(function(l){
+    var tag=l.status==='lock'?'قريبا':(l.key&&store['sent_'+l.key]?'أرسلتي ردودك':'مفتوحة');
+    var ext=l.ext?' target="_blank" rel="noopener"':'';
+    var inner='<b>'+l.n+'</b><div>'+l.title+'<span>'+l.date+'</span></div><em>'+tag+'</em>';
+    return l.status==='lock'?'<div class="lec lock">'+inner+'</div>':'<a class="lec open" href="'+l.href+'"'+ext+'>'+inner+'</a>';
+  }).join('');
+}
+var F=['name','phone','email','a1','a2','a3','a4','a5'];
+F.forEach(function(id){var e=$(id);if(store[id])e.value=store[id];e.addEventListener('input',function(){store[id]=e.value;save()})});
+function say(t,c){var m=$('msg');m.textContent=t;m.className=c||''}
+var sending=false;
+$('form').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var v={};F.forEach(function(id){v[id]=$(id).value.trim()});
+  if(v.name.length<2){say('اكتبي اسمك الكامل.','err');$('name').focus();return}
+  if(!/^[0-9+\s().-]{8,25}$/.test(v.phone)){say('اكتبي رقم واتساب صحيح.','err');$('phone').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){say('اكتبي بريد إلكتروني صحيح.','err');$('email').focus();return}
+  for(var i=1;i<=5;i++){if(v['a'+i].length<3){say('جاوبي على السؤال '+i+' قبل الإرسال.','err');$('a'+i).focus();return}}
+  if(sending)return;sending=true;$('send').disabled=true;say('جاري الإرسال...');
+  var payload={lecture:1,title:'علاش أنا من باقة التجلي؟',name:v.name,phone:v.phone,email:v.email,
+    q1:v.a1,q2:v.a2,q3:v.a3,q4:v.a4,q5:v.a5};
+  fetch(HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+   .then(function(){say('وصلتنا ردودك. بالتوفيق في خطوتك الصغيرة.','ok');store.sent_l1=1;save();render()})
+   .catch(function(){say('ما قدرناش نرسلو. جرّبي بعد شوية، ردودك محفوظة على جهازك.','err');$('send').disabled=false})
+   .then(function(){sending=false});
+});
+render();
+</script>
+</body>
+</html>
