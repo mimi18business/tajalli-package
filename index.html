@@ -76,6 +76,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
     <div class="bar"><i id="pb"></i></div>
     <small id="pt"></small>
   </div>
+  <p style="color:var(--muted);margin:8px 0 0">نفتح لك كل محاضرة في وقتها، حتى تركزي على خطوة وحدة كل أسبوع.</p>
   <div class="list" id="lectures" style="margin-top:12px"></div>
 </section>
 
@@ -155,11 +156,21 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 </div>
 
 <script>
-/* قائمة المحاضرات: لإضافة محاضرة جديدة غيّري status إلى "open" وأضيفي قسمها id="lN" */
+/* لفتح محاضرة: غيّري status إلى 'open' وأضيفي href و key وقسمها id=lN */
 var LECTURES=[
- {n:1,date:'الخميس 26 نوفمبر',title:'علاش أنا من باقة التجلي؟',status:'open',href:'#l1',key:'l1'},
- {n:2,date:'الخميس 10 ديسمبر',title:'ورشة سحر التجلي',status:'open',href:'https://manifestation.dounia1acdemy.com/',ext:true},
- {n:3,date:'يُعلن عن موعدها',title:'تفتح قريبا',status:'lock'}
+ {n:1,date:'26 نوفمبر 2026',title:'علاش أنا من باقة التجلي؟',status:'open',href:'#l1',key:'l1'},
+ {n:2,date:'10 ديسمبر 2026',title:'ورشة سحر التجلي',status:'lock'},
+ {n:3,date:'07 جانفي 2027',title:'تقبّل الذات والتحرر من المقارنة',status:'lock'},
+ {n:4,date:'21 جانفي 2027',title:'التحرر من المشاعر العالقة',status:'lock'},
+ {n:5,date:'04 فيفري 2027',title:'قوة التجاوز والتعامل مع الخيانة',status:'lock'},
+ {n:6,date:'18 مارس 2027',title:'الوعي الفكري وكسر المعتقدات المعيقة',status:'lock'},
+ {n:7,date:'25 مارس 2027',title:'التحرر من المعتقدات المالية',status:'lock'},
+ {n:8,date:'08 أفريل 2027',title:'فهم قانون التجلي وتطبيقاته',status:'lock'},
+ {n:9,date:'22 أفريل 2027',title:'إدارة الأفكار وتوجيه التركيز',status:'lock'},
+ {n:10,date:'06 ماي 2027',title:'إطلاق النوايا واستقبال العطاء',status:'lock'},
+ {n:11,date:'13 ماي 2027',title:'صناعة الواقع باليقين والامتنان',status:'lock'},
+ {n:12,date:'27 ماي 2027',title:'التحرر من الخوف واستعادة القوة',status:'lock'},
+ {n:13,date:'03 جوان 2027',title:'خطة التجلي والاستمرارية',status:'lock'}
 ];
 var HOOK='https://script.google.com/macros/s/AKfycbxXfw_2mDB19nAMNbXVvrw0z3G-7UBQxxGKTk4HzvJGposvOnwTJtcgp53b3-VLDZmg/exec';
 var KEY='tajalli_pkg_v1';
@@ -173,7 +184,7 @@ function render(){
   $('pc').textContent=p;$('pb').style.width=p+'%';
   $('pt').textContent='أرسلتي ردود '+done+' من '+total+' محاضرة.';
   $('lectures').innerHTML=LECTURES.map(function(l){
-    var tag=l.status==='lock'?'قريبا':(l.key&&store['sent_'+l.key]?'أرسلتي ردودك':'مفتوحة');
+    var tag=l.status==='lock'?'تفتح قريبا':(l.key&&store['sent_'+l.key]?'أرسلتي ردودك':'مفتوحة');
     var ext=l.ext?' target="_blank" rel="noopener"':'';
     var inner='<b>'+l.n+'</b><div>'+l.title+'<span>'+l.date+'</span></div><em>'+tag+'</em>';
     return l.status==='lock'?'<div class="lec lock">'+inner+'</div>':'<a class="lec open" href="'+l.href+'"'+ext+'>'+inner+'</a>';
