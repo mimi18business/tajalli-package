@@ -87,7 +87,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 </section>
 
 <section id="l1">
-  <span class="tag">المحاضرة 1 · الخميس 26 نوفمبر 2026</span>
+  <span class="tag">المحاضرة 1</span>
   <h2 style="margin-top:10px">فهم التحديات: لماذا أنا هنا؟</h2>
 
   <h2 style="margin-top:20px">مقدمة</h2>
@@ -131,11 +131,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
   <h2 style="margin-top:28px">دورة الأسبوع</h2>
   <div class="card">
     <ul class="tight">
-      <li><b>الخميس 10:00 صباحا (أونلاين):</b> محاضرة تطبيقية ← تمرين.</li>
+      <li><b>يوم المحاضرة (أونلاين):</b> محاضرة تطبيقية ← تمرين.</li>
       <li><b>طول الأسبوع:</b> تطبقي الخطوة الصغيرة.</li>
-      <li><b>الخميس الجاي:</b> تراجعي وتبدأي دورة جديدة.</li>
+      <li><b>المحاضرة الجاية:</b> تراجعي وتبدأي دورة جديدة.</li>
     </ul>
-    <p style="margin-top:10px">الباقة تشمل ورشة خاصة يوم <b>10 ديسمبر</b>.</p>
+    <p style="margin-top:10px">الباقة تشمل <b>ورشة سحر التجلي</b>.</p>
   </div>
 
   <h2 style="margin-top:28px">واجب الأسبوع وأسئلة المتابعة</h2>
@@ -184,19 +184,19 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 <script>
 /* لفتح محاضرة: status:'open' + href + key، وأضيفي قسمها id=lN */
 var LECTURES=[
- {n:1,date:'26 نوفمبر 2026',title:'فهم التحديات: لماذا أنا هنا؟',status:'open',href:'#l1',key:'l1'},
- {n:2,date:'10 ديسمبر 2026',title:'ورشة سحر التجلي',status:'lock'},
- {n:3,date:'07 جانفي 2027',title:'تقبّل الذات والتحرر من المقارنة',status:'lock'},
- {n:4,date:'14 جانفي 2027',title:'التحرر من المشاعر العالقة',status:'lock'},
- {n:5,date:'21 جانفي 2027',title:'قوة التجاوز والتعامل مع الخيانة',status:'lock'},
- {n:6,date:'28 جانفي 2027',title:'الوعي الفكري وكسر المعتقدات المعيقة',status:'lock'},
- {n:7,date:'18 مارس 2027',title:'التحرر من المعتقدات المالية',status:'lock'},
- {n:8,date:'25 مارس 2027',title:'فهم قانون التجلي وتطبيقاته',status:'lock'},
- {n:9,date:'01 أفريل 2027',title:'إدارة الأفكار وتوجيه التركيز',status:'lock'},
- {n:10,date:'08 أفريل 2027',title:'إطلاق النوايا واستقبال العطاء',status:'lock'},
- {n:11,date:'15 أفريل 2027',title:'صناعة الواقع باليقين والامتنان',status:'lock'},
- {n:12,date:'22 أفريل 2027',title:'التحرر من الخوف واستعادة القوة',status:'lock'},
- {n:13,date:'29 أفريل 2027',title:'خطة التجلي والاستمرارية',status:'lock'}
+ {n:1,date:'',title:'فهم التحديات: لماذا أنا هنا؟',status:'open',href:'#l1',key:'l1'},
+ {n:2,date:'',title:'ورشة سحر التجلي',status:'lock'},
+ {n:3,date:'',title:'تقبّل الذات والتحرر من المقارنة',status:'lock'},
+ {n:4,date:'',title:'التحرر من المشاعر العالقة',status:'lock'},
+ {n:5,date:'',title:'قوة التجاوز والتعامل مع الخيانة',status:'lock'},
+ {n:6,date:'',title:'الوعي الفكري وكسر المعتقدات المعيقة',status:'lock'},
+ {n:7,date:'',title:'التحرر من المعتقدات المالية',status:'lock'},
+ {n:8,date:'',title:'فهم قانون التجلي وتطبيقاته',status:'lock'},
+ {n:9,date:'',title:'إدارة الأفكار وتوجيه التركيز',status:'lock'},
+ {n:10,date:'',title:'إطلاق النوايا واستقبال العطاء',status:'lock'},
+ {n:11,date:'',title:'صناعة الواقع باليقين والامتنان',status:'lock'},
+ {n:12,date:'',title:'التحرر من الخوف واستعادة القوة',status:'lock'},
+ {n:13,date:'',title:'خطة التجلي والاستمرارية',status:'lock'}
 ];
 var HOOK='https://script.google.com/macros/s/AKfycbxXfw_2mDB19nAMNbXVvrw0z3G-7UBQxxGKTk4HzvJGposvOnwTJtcgp53b3-VLDZmg/exec';
 var KEY='tajalli_pkg_v2';
@@ -212,7 +212,7 @@ function render(){
   $('lectures').innerHTML=LECTURES.map(function(l){
     var tag=l.status==='lock'?'تفتح قريبا':(l.key&&store['sent_'+l.key]?'أرسلتي ردودك':'مفتوحة');
     var ext=l.ext?' target="_blank" rel="noopener"':'';
-    var inner='<b>'+l.n+'</b><div>'+l.title+'<span>'+l.date+'</span></div><em>'+tag+'</em>';
+    var inner='<b>'+l.n+'</b><div>'+l.title+(l.date?'<span>'+l.date+'</span>':'')+'</div><em>'+tag+'</em>';
     return l.status==='lock'?'<div class="lec lock">'+inner+'</div>':'<a class="lec open" href="'+l.href+'"'+ext+'>'+inner+'</a>';
   }).join('');
 }
